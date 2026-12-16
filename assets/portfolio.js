@@ -288,10 +288,10 @@
     let lastBurst = -Infinity;
 
     window.addEventListener("pointermove", (event) => {
-      if (reducedMotion.matches || event.pointerType === "touch" || event.timeStamp - lastBurst < 26) return;
+      if (reducedMotion.matches || event.pointerType === "touch" || event.timeStamp - lastBurst < 23) return;
       lastBurst = event.timeStamp;
 
-      for (let index = 0; index < 2 && layer.childElementCount < 84; index += 1) {
+      for (let index = 0; index < 2 && layer.childElementCount < 104; index += 1) {
         const star = document.createElement("span");
         const angle = Math.random() * Math.PI * 2;
         const spread = 9 + Math.random() * 21;
@@ -305,7 +305,7 @@
         star.style.setProperty("--color", colors[Math.floor(Math.random() * colors.length)]);
         star.style.setProperty("--size", size + "px");
         star.style.setProperty("--opacity", 0.5 + Math.random() * 0.24);
-        star.style.setProperty("--life", 760 + Math.random() * 560 + "ms");
+        star.style.setProperty("--life", 900 + Math.random() * 620 + "ms");
         star.addEventListener("animationend", () => star.remove(), { once: true });
         layer.append(star);
       }

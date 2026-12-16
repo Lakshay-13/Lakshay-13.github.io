@@ -265,7 +265,7 @@ body.portal-active:not(.portal-returning) .site-shell {
 }
 
 @keyframes cursor-star-bloom {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.35); }
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.45); }
   18% { opacity: var(--opacity); }
   62% { opacity: calc(var(--opacity) * 0.65); }
   100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.15); }
@@ -835,9 +835,13 @@ section + section {
   border-radius: 50%;
   background: rgba(15, 11, 28, 0.9);
   filter: grayscale(1);
-  opacity: 0.5;
   cursor: pointer;
-  transition: opacity 210ms ease, filter 210ms ease, box-shadow 210ms ease;
+  transition: filter 210ms ease, box-shadow 210ms ease;
+}
+
+.skill-star > * {
+  opacity: 0.5;
+  transition: opacity 210ms ease;
 }
 
 .skill-star:nth-child(even) { transform: translateY(17px); }
@@ -846,8 +850,11 @@ section + section {
 .skill-star.is-highlighted {
   border-color: var(--accent);
   filter: none;
-  opacity: 1;
   box-shadow: 0 0 29px rgba(171, 137, 255, 0.57), inset 0 0 16px rgba(128, 243, 190, 0.13);
+}
+
+.skill-star.is-highlighted > * {
+  opacity: 1;
 }
 
 .skill-star img {
@@ -996,6 +1003,7 @@ section + section {
 }
 
 .project-disc {
+  position: relative;
   display: grid;
   width: min(83%, 78px);
   min-width: 36px;
@@ -1086,6 +1094,7 @@ section + section {
 }
 
 .project-panel {
+  --galaxy-color: #bf9bff;
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.45fr);
   align-items: center;
@@ -1099,11 +1108,81 @@ section + section {
 }
 
 .project-visual {
+  position: relative;
   display: grid;
   width: 100%;
   min-width: 0;
   place-items: center;
   isolation: isolate;
+}
+
+/* Match the light in each illustration, including the full-bleed covers. */
+:is(#project-host, #project-url, #project-customer, #project-code-image) { --galaxy-color: #67f8ca; }
+:is(#project-notifyme, #project-frenshop, #project-watermark, #project-music) { --galaxy-color: #f7a8d1; }
+:is(#project-artgridx, #project-grid) { --galaxy-color: #ffcf8f; }
+:is(#project-pinnhub, #project-notes) { --galaxy-color: #86cdff; }
+#project-rlpinn { --galaxy-color: #2effbf; }
+#project-zinging { --galaxy-color: #a8ff28; }
+#project-tree { --galaxy-color: #a1d193; }
+#project-nexde { --galaxy-color: #c7adff; }
+
+.galaxy {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.skill-stars > .galaxy {
+  --galaxy-color: #c495ff;
+  top: -115px;
+  left: -2%;
+  width: 104%;
+  height: calc(100% + 236px);
+  mask-image: radial-gradient(ellipse closest-side, #000 55%, transparent 100%);
+}
+
+.project-visual > .galaxy {
+  top: -54px;
+  left: -8%;
+  width: 116%;
+  height: calc(100% + 108px);
+  mask-image: linear-gradient(transparent, #000 38px, #000 calc(100% - 38px), transparent),
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-composite: intersect;
+}
+
+:is(.project-disc, .orbit-pill) > .galaxy {
+  --galaxy-color: var(--color, var(--accent));
+  display: none;
+  z-index: 0;
+  top: -14px;
+  left: -14px;
+  width: calc(100% + 28px);
+  height: calc(100% + 28px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skill-constellation:has(.galaxy)::before {
+    content: none;
+  }
+
+  .project-track a:is([aria-current], :hover, :focus-visible) .galaxy,
+  .orbit-pill:is(:hover, :focus-visible) > .galaxy {
+    display: block;
+  }
+
+  .project-track a:is(:hover, :focus-visible) .project-disc {
+    filter: none;
+  }
+}
+
+body.portal-active .site-shell .galaxy,
+body:not(.portal-active) .portal-entry .galaxy {
+  display: none;
+}
+
+#projects {
+  overflow: clip;
 }
 
 #project-tree .project-visual img {
@@ -1306,6 +1385,11 @@ footer {
     mask-image: radial-gradient(ellipse at center, #000 34%, #000d 62%, transparent 95%);
   }
 
+  .skill-stars > .galaxy {
+    top: -64px;
+    height: calc(100% + 146px);
+  }
+
   .skill-stars {
     padding-inline: 3px;
   }
@@ -1343,6 +1427,7 @@ footer {
   .portal-core,
   .orbit-pill,
   .skill-star,
+  .skill-star > *,
   .project-disc,
   .project-arrow::before,
   .timeline-entry::before,
@@ -1356,6 +1441,7 @@ footer {
   }
 
   .cursor-stars,
+  .galaxy,
   .experience-comet {
     display: none;
   }
