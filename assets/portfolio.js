@@ -12,9 +12,11 @@
   const track = carousel.querySelector(".project-track");
   const carouselItems = [...track.children];
   const projectLinks = carouselItems.map((item) => item.querySelector("a"));
+  const projectArrows = [...carousel.querySelectorAll("[data-project-step]")];
   const featuredProject = panels[0];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let carouselAnimation;
+  let lastCarouselDirection = 0;
 
   function carouselSlots() {
     return Number(getComputedStyle(carousel).getPropertyValue("--slots"));
@@ -22,8 +24,22 @@
 
   function syncCarouselLinks() {
     const slots = carouselSlots();
-    [...track.children].forEach((item, index) => {
+    const items = [...track.children];
+    items.forEach((item, index) => {
       item.inert = index >= slots;
+    });
+    const selectedIndex = items.findIndex((item) => item.querySelector("a[aria-current]"));
+    const returnDirection = selectedIndex >= slots ? -lastCarouselDirection : 0;
+    projectArrows.forEach((button) => {
+      const direction = Number(button.dataset.projectStep);
+      const isReturnTarget = returnDirection !== 0 && direction === returnDirection;
+      const directionLabel = direction < 0 ? "Previous" : "Next";
+      button.classList.toggle("is-return-target", isReturnTarget);
+      button.setAttribute("aria-label", isReturnTarget
+        ? `${directionLabel} projects; return to the open project`
+        : `${directionLabel} projects`);
+      if (isReturnTarget) button.title = "Return to the open project";
+      else button.removeAttribute("title");
     });
   }
 
@@ -33,13 +49,14 @@
       const index = carouselItems.indexOf(item);
       track.append(...carouselItems.slice(index), ...carouselItems.slice(0, index));
     }
+    lastCarouselDirection = 0;
     syncCarouselLinks();
   }
 
   async function stepCarousel(direction) {
     if (carouselAnimation) return;
     const items = [...track.children];
-    const count = carouselSlots() > 4 ? 3 : 2;
+    const count = 4;
     const step = items[count].offsetLeft - items[0].offsetLeft;
     if (direction < 0) track.prepend(...items.slice(-count));
 
@@ -54,6 +71,7 @@
     }
 
     if (direction > 0) track.append(...items.slice(0, count));
+    lastCarouselDirection = direction;
     syncCarouselLinks();
   }
 
@@ -100,6 +118,7 @@
       if (link.hash === "#" + project.id) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     }
+    syncCarouselLinks();
     if (animate && !alreadySelected && !reducedMotion.matches) {
       project.animate(
         [{ opacity: 0.2, transform: "translateY(14px)" }, { opacity: 1, transform: "translateY(0)" }],
