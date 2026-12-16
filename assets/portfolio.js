@@ -158,7 +158,6 @@
         target.scrollIntoView({ block: "start", behavior: "instant" });
         if (focus) target.focus({ preventScroll: true });
       } else if (project && focus) {
-        project.scrollIntoView({ block: "nearest", behavior: reducedMotion.matches ? "instant" : "smooth" });
         project.focus({ preventScroll: true });
       }
     }

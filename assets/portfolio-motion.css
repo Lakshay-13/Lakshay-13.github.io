@@ -1042,6 +1042,8 @@ section + section {
 }
 
 .project-arrow {
+  position: relative;
+  isolation: isolate;
   display: grid;
   width: 30px;
   height: 44px;
@@ -1056,21 +1058,31 @@ section + section {
   cursor: pointer;
 }
 
+.project-arrow::before {
+  position: absolute;
+  inset: 4px 2px;
+  z-index: -1;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgba(128, 243, 190, 0.055), rgba(196, 170, 255, 0.075)) padding-box,
+    linear-gradient(145deg, rgba(128, 243, 190, 0.13), rgba(196, 170, 255, 0.16)) border-box;
+  box-shadow: 0 0 5px rgba(128, 243, 190, 0.1), 0 0 8px rgba(196, 170, 255, 0.11);
+  content: "";
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
 .project-arrow:hover {
   color: var(--text);
 }
 
 .project-arrow.is-return-target {
   color: #f5f2ff;
-  text-shadow: 0 0 7px rgba(128, 243, 190, 0.8), 0 0 17px rgba(196, 170, 255, 0.82);
-  animation: project-arrow-hint 1.8s ease-in-out infinite alternate;
+  text-shadow: 0 0 2px rgba(128, 243, 190, 0.36), 0 0 4px rgba(196, 170, 255, 0.28);
 }
 
-@keyframes project-arrow-hint {
-  to {
-    text-shadow: 0 0 11px rgba(128, 243, 190, 0.95), 0 0 24px rgba(196, 170, 255, 0.95);
-    transform: scale(1.1);
-  }
+.project-arrow.is-return-target::before {
+  opacity: 1;
 }
 
 .project-panel {
@@ -1332,6 +1344,7 @@ footer {
   .orbit-pill,
   .skill-star,
   .project-disc,
+  .project-arrow::before,
   .timeline-entry::before,
   [data-reveal] > * {
     transition: none !important;
@@ -1345,11 +1358,6 @@ footer {
   .cursor-stars,
   .experience-comet {
     display: none;
-  }
-
-  .project-arrow.is-return-target {
-    animation: none;
-    filter: drop-shadow(0 0 5px rgba(128, 243, 190, 0.75)) drop-shadow(0 0 10px rgba(196, 170, 255, 0.75));
   }
 
   .has-reveals .timeline-entry:not(.is-visible)::before,
