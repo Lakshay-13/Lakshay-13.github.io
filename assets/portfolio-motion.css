@@ -1125,8 +1125,8 @@ section + section {
 #project-zinging { --galaxy-colors: #a8ff28; }
 #project-nexde { --galaxy-colors: #77e9df #c7adff; }
 #project-pinnhub { --galaxy-colors: #85de78 #c0f48c; }
-#project-tree { --galaxy-colors: #52d974 #38bfff; }
-#project-watermark { --galaxy-colors: #35baff #e459f8 #ffaa41; }
+#project-sensearc { --galaxy-colors: #1bd9ad #38aaff; }
+#project-spectackle { --galaxy-colors: #59efd2 #728bff; }
 :is(#project-rlpinn, #project-rags, #project-variable-stars) { --galaxy-colors: #c2a9ff #87ffdc; }
 :is(#project-customer, #project-code-image) { --galaxy-colors: #67f8ca #a590ff; }
 #project-notes { --galaxy-colors: #86cdff #8df6cf; }
@@ -1199,11 +1199,6 @@ body:not(.portal-active) .portal-entry .galaxy {
 
 #projects {
   overflow: clip;
-}
-
-#project-tree .project-visual img {
-  border: 1px solid rgba(161, 209, 147, 0.25);
-  border-radius: 12px;
 }
 
 .project-panel.is-selected .eyebrow::before {

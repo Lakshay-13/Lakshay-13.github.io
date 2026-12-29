@@ -31,7 +31,7 @@
     const skills = host.classList.contains("skill-constellation");
     const disc = host.classList.contains("project-disc");
     const icon = disc || host.classList.contains("orbit-pill");
-    const cover = host.closest("#project-tree, #project-nexde");
+    const cover = host.closest("#project-nexde");
     const panel = disc && document.getElementById(host.closest("a").hash.slice(1));
     const colors = getComputedStyle(panel || canvas).getPropertyValue("--galaxy-colors").trim().split(/\s+/);
     if (disc) host.style.setProperty("--halo", colors[0]);

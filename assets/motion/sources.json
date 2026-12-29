@@ -14,13 +14,6 @@
       "sha256": "9755dfebd0fdfe193220d59d72fd4271fdb43d568e11dc73f0b9f1e9c574ccb4",
       "kind": "official Fren Shop logo",
       "original_sha256": "4309990bf8627043e786cd3f46801bdd4e853bcfc1ecb56c0be8b7e0144bdd07"
-    },
-    "watermark": {
-      "source": "Watermark Studio application: static/img/logo_watermark_studio.png",
-      "website": "https://watermark.nextgenaischool.in/",
-      "file": "logos/watermark.png",
-      "sha256": "0dee61b446fa8610a9bdba1c32d18c51fb6efb02996f890862ff1ed5f851570e",
-      "kind": "official application logo"
     }
   },
   "skill_marks": {
